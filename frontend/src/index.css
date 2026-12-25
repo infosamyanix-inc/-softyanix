@@ -109,6 +109,26 @@
   }
 }
 
+@keyframes gradientDrift {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes menuEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @layer base {
   /* Smooth Scrolling for One-Page Navigation */
   html {
@@ -263,19 +283,45 @@
   /* Scroll-triggered utility (used with data-animate) */
   [data-animate] {
     opacity: 0;
-    transform: translateY(18px) scale(0.995);
-    transition: opacity 700ms cubic-bezier(.2,.9,.2,1), transform 700ms cubic-bezier(.2,.9,.2,1);
-    will-change: opacity, transform;
+    transform: translateY(22px);
+    transition:
+      opacity 650ms cubic-bezier(.2,.9,.2,1),
+      transform 650ms cubic-bezier(.2,.9,.2,1);
   }
 
   [data-animate].visible {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 
-  /* Support per-element delay via CSS variable */
   [data-animate] {
     transition-delay: var(--delay, 0ms);
+  }
+
+  .hero-delay-1 { animation-delay: 80ms; }
+  .hero-delay-2 { animation-delay: 180ms; }
+  .hero-delay-3 { animation-delay: 280ms; }
+  .hero-delay-4 { animation-delay: 380ms; }
+  .hero-delay-5 { animation-delay: 480ms; }
+
+  .hero-gradient-shift {
+    background-size: 200% auto;
+    animation: gradientDrift 8s ease-in-out infinite alternate;
+  }
+
+  .mobile-menu-enter {
+    animation: menuEnter 220ms ease-out both;
+  }
+
+  .interactive-card {
+    transition:
+      transform 260ms cubic-bezier(.2,.8,.2,1),
+      box-shadow 260ms ease;
+  }
+
+  .interactive-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-large);
   }
 
   .animate-fade-in-down {
@@ -526,5 +572,26 @@
 
   ::-webkit-scrollbar-thumb:hover {
     background: hsl(var(--accent) / 0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-animate] {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

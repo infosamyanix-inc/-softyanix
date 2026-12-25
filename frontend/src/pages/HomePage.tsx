@@ -8,7 +8,9 @@ import {
   CheckCircle,
   Clock,
   Code2,
+  ExternalLink,
   FileSpreadsheet,
+  Globe2,
   Heart,
   LayoutDashboard,
   LockKeyhole,
@@ -204,24 +206,24 @@ const HomePage = () => {
 
         <div className="relative z-10 content-wrap py-16 lg:py-24">
           <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr]">
-            <div className="space-y-8 animate-fade-in-up">
-              <Badge className="rounded-full border-accent/20 bg-accent/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.24em] text-accent">
+            <div className="space-y-8">
+              <Badge className="animate-fade-in-up hero-delay-1 rounded-full border-accent/20 bg-accent/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.24em] text-accent">
                 Professional Software House
               </Badge>
 
-              <div className="space-y-5 max-w-3xl">
+              <div className="space-y-5 max-w-3xl animate-fade-in-up hero-delay-2">
                 <h1 className="heading-display">
                   Simple ideas, advanced execution.
-                  <span className="block text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-primary">
+                  <span className="hero-gradient-shift block text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-primary">
                     Built for serious growth.
                   </span>
                 </h1>
-                <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl">
+                <p className="animate-fade-in-up hero-delay-3 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
                   Softyanix builds modern web platforms, mobile apps, AI automation, and product interfaces that feel professional from day one.
                 </p>
               </div>
 
-              <div className="flex flex-col gap-4 sm:flex-row">
+              <div className="animate-fade-in-up hero-delay-4 flex flex-col gap-4 sm:flex-row">
                 <Button size="lg" variant="secondary" onClick={() => scrollToSection("contact")} className="min-w-48 btn-glow font-semibold hover:scale-105 active:scale-95 transition-transform">
                   Get a Quote <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
@@ -230,17 +232,17 @@ const HomePage = () => {
                 </Button>
               </div>
 
-              <div className="flex flex-wrap gap-3">
+              <div className="animate-fade-in-up hero-delay-5 flex flex-wrap gap-3">
                 {["Strategy-first delivery", "Clean architecture", "Ongoing support"].map((item) => (
                   <Badge key={item} variant="outline" className="rounded-full border-border/60 bg-background/80 px-3 py-1.5 text-sm text-muted-foreground">
-                    <CheckCircle className="mr-2 h-4 w-4 text-accent animate-pulse" />
+                    <CheckCircle className="mr-2 h-4 w-4 text-accent" />
                     {item}
                   </Badge>
                 ))}
               </div>
             </div>
 
-            <Card className="overflow-hidden rounded-[2rem] border-border/60 bg-card/95 shadow-large animate-fade-in-up transition-all duration-500 hover:shadow-accent hover:-translate-y-1">
+            <Card className="animate-fade-in-up hero-delay-3 overflow-hidden rounded-[2rem] border-border/60 bg-card/95 shadow-large transition-shadow duration-300 hover:shadow-accent">
               <CardContent className="p-6 lg:p-8">
                 <div className="flex items-start justify-between gap-6 mb-8">
                   <div>
@@ -378,21 +380,21 @@ const HomePage = () => {
         <div className="content-wrap">
           <div className="mb-12 text-center" data-animate>
             <Badge className="mb-4 rounded-full border-accent/20 bg-accent/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-              Selected work
+              Selected projects
             </Badge>
-            <h2 className="section-heading mb-6">Built for real operations</h2>
+            <h2 className="section-heading mb-6">Work we’re proud to share</h2>
             <p className="section-subheading mx-auto max-w-3xl">
-              A look at a secure digital platform Softyanix delivered for authorized departmental workflows.
+              From secure operational platforms to personal portfolio websites, we build digital experiences around real needs.
             </p>
           </div>
 
-          <Card data-animate className="overflow-hidden border-border/60 bg-card/95 shadow-medium">
-            <div className="grid lg:grid-cols-2">
-              <div className="relative flex min-h-[340px] items-center justify-center overflow-hidden bg-gradient-to-br from-primary via-primary/95 to-accent/80 p-8 sm:p-12">
+          <div className="grid items-stretch gap-8 lg:grid-cols-2">
+            <Card data-animate className="interactive-card flex flex-col overflow-hidden border-border/60 bg-card/95 shadow-medium">
+              <div role="img" aria-label="Illustration of the DIC Dadu Digital Operations Portal" className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-gradient-to-br from-primary via-primary/95 to-accent/80 p-5 sm:p-8">
                 <div className="absolute -left-16 -top-16 h-56 w-56 rounded-full bg-accent/20 blur-3xl" />
                 <div className="absolute -bottom-20 -right-12 h-64 w-64 rounded-full bg-blue-400/20 blur-3xl" />
-                <div className="relative w-full max-w-md rounded-2xl border border-white/20 bg-slate-950/80 p-5 text-white shadow-2xl backdrop-blur">
-                  <div className="mb-5 flex items-center justify-between border-b border-white/10 pb-4">
+                <div className="relative w-full max-w-lg rounded-2xl border border-white/20 bg-slate-950/90 p-4 text-white shadow-2xl backdrop-blur sm:p-5">
+                  <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
                     <div className="flex items-center gap-3">
                       <div className="rounded-xl bg-white/10 p-2.5">
                         <LayoutDashboard className="h-5 w-5 text-emerald-300" />
@@ -404,45 +406,44 @@ const HomePage = () => {
                     </div>
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/20 bg-emerald-300/10 px-2.5 py-1 text-[10px] font-medium text-emerald-200">
                       <ShieldCheck className="h-3.5 w-3.5" />
-                      Access controlled
+                      Secure access
                     </span>
                   </div>
                   <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/50">
                     Operational tools
                   </p>
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-2 gap-2 sm:gap-3">
                     {[
                       { label: "CDR Converter", icon: FileSpreadsheet },
                       { label: "Number Lookup", icon: Search },
                       { label: "Location", icon: MapPin },
                       { label: "Excel Generator", icon: FileSpreadsheet },
                     ].map((tool) => (
-                      <div key={tool.label} className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/5 p-3">
+                      <div key={tool.label} className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/5 p-2.5 sm:p-3">
                         <tool.icon className="h-4 w-4 shrink-0 text-emerald-300" />
                         <span className="text-xs font-medium text-white/90">{tool.label}</span>
                       </div>
                     ))}
                   </div>
-                  <div className="mt-4 flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2.5 text-[11px] text-white/70">
-                    <LockKeyhole className="h-4 w-4 text-emerald-300" />
+                  <div className="mt-3 flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2.5 text-[10px] text-white/70 sm:text-[11px]">
+                    <LockKeyhole className="h-4 w-4 shrink-0 text-emerald-300" />
                     Verified identity · Admin approval · Individual permissions
                   </div>
                 </div>
               </div>
 
-              <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
-                <div className="mb-5 flex flex-wrap items-center gap-2">
+              <div className="flex flex-1 flex-col p-6 sm:p-8">
+                <div className="mb-4 flex flex-wrap items-center gap-2">
                   <Badge className="bg-accent/10 text-accent hover:bg-accent/10">Featured case study</Badge>
-                  <Badge variant="outline">Web platform</Badge>
+                  <Badge variant="outline">Secure web platform</Badge>
                 </div>
-                <h3 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                <h3 className="text-2xl font-bold tracking-tight text-foreground">
                   DIC Dadu Digital Operations Portal
                 </h3>
-                <p className="mt-4 leading-relaxed text-muted-foreground">
+                <p className="mt-3 leading-relaxed text-muted-foreground">
                   A centralized portal that keeps public CDR conversion available while restricting investigative tools to verified, administrator-approved users with individual feature permissions.
                 </p>
-
-                <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                <div className="mt-5 grid gap-2 sm:grid-cols-2">
                   {[
                     "Public CDR conversion",
                     "Number lookup",
@@ -455,24 +456,98 @@ const HomePage = () => {
                     </div>
                   ))}
                 </div>
-
-                <div className="mt-7 flex flex-wrap gap-2">
+                <div className="mt-5 flex flex-wrap gap-2">
                   {["Next.js", "React", "Firebase", "Cloud Firestore", "PDF.js", "Excel"].map((technology) => (
                     <Badge key={technology} variant="secondary" className="font-medium">
                       {technology}
                     </Badge>
                   ))}
                 </div>
-
-                <Button
-                  className="mt-8 w-fit"
-                  onClick={() => scrollToSection("contact")}
-                >
-                  Discuss a similar platform <ArrowUpRight className="ml-2 h-4 w-4" />
-                </Button>
+                <div className="mt-auto pt-7">
+                  <Button onClick={() => scrollToSection("contact")}>
+                    Discuss a similar platform <ArrowUpRight className="h-4 w-4" />
+                  </Button>
+                </div>
               </div>
-            </div>
-          </Card>
+            </Card>
+
+            <Card data-animate className="interactive-card flex flex-col overflow-hidden border-border/60 bg-card/95 shadow-medium">
+              <div role="img" aria-label="Illustrative preview of the Adeel Hussain Siddiqui portfolio website" className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-gradient-to-br from-slate-100 via-white to-blue-100 p-5 sm:p-8">
+                <div className="absolute -right-12 -top-16 h-56 w-56 rounded-full bg-blue-300/30 blur-3xl" />
+                <div className="absolute -bottom-16 -left-12 h-56 w-56 rounded-full bg-accent/15 blur-3xl" />
+                <div className="relative w-full max-w-lg overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl">
+                  <div className="flex items-center gap-1.5 border-b border-slate-200 bg-slate-50 px-3 py-2.5">
+                    <span className="h-2 w-2 rounded-full bg-rose-400" />
+                    <span className="h-2 w-2 rounded-full bg-amber-400" />
+                    <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                    <div className="ml-3 flex-1 rounded-md bg-white px-3 py-1 text-left text-[9px] text-slate-400 shadow-sm sm:text-[10px]">
+                      adeelhussainsiddiqui.com
+                    </div>
+                    <ExternalLink className="ml-2 h-3.5 w-3.5 text-slate-400" />
+                  </div>
+                  <div className="flex items-center justify-between px-4 py-3 sm:px-6">
+                    <span className="text-xs font-bold tracking-wide text-slate-800 sm:text-sm">AHS<span className="text-blue-600">.</span></span>
+                    <div className="flex gap-3 text-[8px] font-medium text-slate-500 sm:gap-5 sm:text-[10px]">
+                      <span>Home</span><span>Projects</span><span>Contact</span>
+                    </div>
+                  </div>
+                  <div className="px-5 pb-6 pt-5 sm:px-8 sm:pb-9 sm:pt-7">
+                    <Badge variant="outline" className="border-blue-200 bg-blue-50 text-[8px] text-blue-700 sm:text-[10px]">
+                      Web Developer Portfolio
+                    </Badge>
+                    <h4 className="mt-3 max-w-xs text-xl font-bold leading-tight text-slate-900 sm:text-3xl">
+                      Adeel Hussain Siddiqui
+                    </h4>
+                    <p className="mt-2 max-w-sm text-[10px] leading-relaxed text-slate-500 sm:text-xs">
+                      Professional projects, websites, and apps — presented in one place.
+                    </p>
+                    <div className="mt-4 flex gap-2">
+                      <span className="rounded-md bg-blue-700 px-3 py-1.5 text-[8px] font-semibold text-white sm:text-[10px]">Explore work</span>
+                      <span className="rounded-md border border-slate-200 px-3 py-1.5 text-[8px] font-semibold text-slate-600 sm:text-[10px]">Get in touch</span>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2 border-t border-slate-100 bg-slate-50/80 px-4 py-3 sm:px-6">
+                    {["Websites", "Projects", "Apps"].map((label) => (
+                      <div key={label} className="rounded-lg border border-slate-200/80 bg-white p-2 text-center">
+                        <div className="mx-auto mb-1 h-1.5 w-8 rounded-full bg-blue-200" />
+                        <span className="text-[8px] font-medium text-slate-500 sm:text-[9px]">{label}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-1 flex-col p-6 sm:p-8">
+                <div className="mb-4 flex flex-wrap items-center gap-2">
+                  <Badge className="bg-blue-600/10 text-blue-700 hover:bg-blue-600/10">Live website</Badge>
+                  <Badge variant="outline">Personal portfolio</Badge>
+                </div>
+                <h3 className="text-2xl font-bold tracking-tight text-foreground">
+                  Adeel Hussain Siddiqui Portfolio
+                </h3>
+                <p className="mt-3 leading-relaxed text-muted-foreground">
+                  A personal portfolio website built by Softyanix to present Adeel’s professional projects, websites, and apps—and make collaboration easy.
+                </p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {["Portfolio design", "Project showcase", "Responsive website", "React"].map((technology) => (
+                    <Badge key={technology} variant="secondary" className="font-medium">
+                      {technology}
+                    </Badge>
+                  ))}
+                </div>
+                <div className="mt-auto flex flex-wrap gap-3 pt-7">
+                  <Button asChild>
+                    <a href="https://adeelhussainsiddiqui.com/" target="_blank" rel="noreferrer">
+                      Visit live website <ExternalLink className="h-4 w-4" />
+                    </a>
+                  </Button>
+                  <Button variant="outline" onClick={() => scrollToSection("contact")}>
+                    Build a portfolio <ArrowUpRight className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+            </Card>
+          </div>
         </div>
       </section>
 

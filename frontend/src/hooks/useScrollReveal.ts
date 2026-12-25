@@ -10,7 +10,11 @@ export const useScrollReveal = (dependency?: unknown) => {
     const items = document.querySelectorAll(selector);
     if (!items.length) return;
 
-    if (!("IntersectionObserver" in window)) {
+    const prefersReducedMotion = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
       items.forEach((item) => item.classList.add("visible"));
       return;
     }
@@ -20,6 +24,7 @@ export const useScrollReveal = (dependency?: unknown) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
           }
         });
       },

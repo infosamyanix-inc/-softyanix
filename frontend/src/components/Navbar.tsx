@@ -145,7 +145,7 @@ const Navbar = () => {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="md:hidden">
+          <div className="md:hidden mobile-menu-enter">
             <div className="px-2 pt-2 pb-3 space-y-1 bg-card/95 border-t border-border/60 backdrop-blur">
               {navItems.map((item) => (
                 <a
