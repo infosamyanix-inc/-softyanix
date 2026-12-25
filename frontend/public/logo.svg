@@ -1,23 +1,19 @@
-<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Softyanix logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Softyanix</title>
   <defs>
-    <style>
-      .code {
-        fill: none;
-        stroke: #17397f;
-        stroke-width: 18;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-      .bolt {
-        fill: none;
-        stroke: #34c759;
-        stroke-width: 16;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-    </style>
+    <linearGradient id="background" x1="48" y1="40" x2="464" y2="472" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1e3a6d"/>
+      <stop offset="1" stop-color="#101d38"/>
+    </linearGradient>
   </defs>
-  <path class="code" d="M 188 168 L 120 256 L 188 344" />
-  <path class="code" d="M 324 168 L 392 256 L 324 344" />
-  <path class="bolt" d="M 344 88 L 292 180 L 344 180 L 292 292 L 360 208 L 308 208 Z" />
+  <rect x="24" y="24" width="464" height="464" rx="128" fill="url(#background)"/>
+  <path
+    d="M347 144H220c-35 0-56 21-56 52 0 33 24 47 61 57l65 18c39 11 60 28 60 61 0 34-27 56-64 56H165"
+    fill="none"
+    stroke="#fff"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="44"
+  />
+  <path d="M285 144h62" stroke="#4ade80" stroke-linecap="round" stroke-width="18"/>
 </svg>
