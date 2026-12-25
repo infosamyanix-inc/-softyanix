@@ -3,18 +3,17 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 
-import favicon from "../assets/favicon.png";
+const navItems = [
+  { name: "Home", path: "/" },
+  { name: "Services", path: "/services" },
+  { name: "Projects", path: "/#projects" },
+  { name: "About", path: "/#about" },
+  { name: "Contact", path: "/#contact" },
+];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
-
-  const navItems = [
-    { name: "Home", path: "/" },
-    { name: "Services", path: "/services" },
-    { name: "About", path: "/#about" },
-    { name: "Contact", path: "/#contact" },
-  ];
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -50,6 +49,8 @@ const Navbar = () => {
   };
 
   useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
@@ -68,7 +69,8 @@ const Navbar = () => {
     );
 
     navItems.forEach((item) => {
-      const sectionId = item.path.replace("#", "");
+      const sectionId = item.path === "/" ? "home" : item.path.split("#")[1];
+      if (!sectionId) return;
       const section = document.getElementById(sectionId);
       if (section) observer.observe(section);
     });
@@ -76,7 +78,10 @@ const Navbar = () => {
     return () => observer.disconnect();
   }, []);
 
-  const isActive = (path: string) => activeSection === path.replace("#", "");
+  const isActive = (path: string) => {
+    const sectionId = path === "/" ? "home" : path.split("#").pop()?.replace("/", "");
+    return activeSection === sectionId;
+  };
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/70 backdrop-blur-2xl border-b border-border/40 shadow-sm">
@@ -86,8 +91,8 @@ const Navbar = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 group">
             <img
-              src={favicon}
-              alt="Softyanix Logo"
+              src="/logo.svg"
+              alt="Softyanix logo"
               className="h-9 w-9 object-contain transition-transform duration-300 group-hover:scale-[1.03]"
             />
             <span className="text-xl font-semibold tracking-tight text-foreground transition-colors duration-300 group-hover:text-primary">

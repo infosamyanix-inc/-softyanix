@@ -2,18 +2,24 @@ import { FormEvent, useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
+  ArrowUpRight,
   Award,
   Bot,
   CheckCircle,
   Clock,
   Code2,
+  FileSpreadsheet,
   Heart,
+  LayoutDashboard,
+  LockKeyhole,
   Mail,
   MapPin,
   Palette,
   Phone,
   Rocket,
+  Search,
   Send,
+  ShieldCheck,
   Smartphone,
   Users,
   Zap,
@@ -333,7 +339,7 @@ const HomePage = () => {
                   style={{ ['--delay' as any]: `${index * 80}ms` }}
                 >
                   <div className="aspect-[4/3] overflow-hidden relative">
-                    <img src={service.image} alt={service.title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                    <img src={service.image} alt={service.title} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
                     <div className="absolute inset-0 bg-black/10 transition-opacity group-hover:opacity-0" />
                   </div>
                   <CardHeader className="space-y-2">
@@ -365,6 +371,108 @@ const HomePage = () => {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="projects" className="section-shell section-soft scroll-mt-24">
+        <div className="content-wrap">
+          <div className="mb-12 text-center" data-animate>
+            <Badge className="mb-4 rounded-full border-accent/20 bg-accent/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+              Selected work
+            </Badge>
+            <h2 className="section-heading mb-6">Built for real operations</h2>
+            <p className="section-subheading mx-auto max-w-3xl">
+              A look at a secure digital platform Softyanix delivered for authorized departmental workflows.
+            </p>
+          </div>
+
+          <Card data-animate className="overflow-hidden border-border/60 bg-card/95 shadow-medium">
+            <div className="grid lg:grid-cols-2">
+              <div className="relative flex min-h-[340px] items-center justify-center overflow-hidden bg-gradient-to-br from-primary via-primary/95 to-accent/80 p-8 sm:p-12">
+                <div className="absolute -left-16 -top-16 h-56 w-56 rounded-full bg-accent/20 blur-3xl" />
+                <div className="absolute -bottom-20 -right-12 h-64 w-64 rounded-full bg-blue-400/20 blur-3xl" />
+                <div className="relative w-full max-w-md rounded-2xl border border-white/20 bg-slate-950/80 p-5 text-white shadow-2xl backdrop-blur">
+                  <div className="mb-5 flex items-center justify-between border-b border-white/10 pb-4">
+                    <div className="flex items-center gap-3">
+                      <div className="rounded-xl bg-white/10 p-2.5">
+                        <LayoutDashboard className="h-5 w-5 text-emerald-300" />
+                      </div>
+                      <div>
+                        <p className="text-sm font-semibold">DIC Dadu</p>
+                        <p className="text-xs text-white/60">Digital Operations Portal</p>
+                      </div>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/20 bg-emerald-300/10 px-2.5 py-1 text-[10px] font-medium text-emerald-200">
+                      <ShieldCheck className="h-3.5 w-3.5" />
+                      Access controlled
+                    </span>
+                  </div>
+                  <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/50">
+                    Operational tools
+                  </p>
+                  <div className="grid grid-cols-2 gap-3">
+                    {[
+                      { label: "CDR Converter", icon: FileSpreadsheet },
+                      { label: "Number Lookup", icon: Search },
+                      { label: "Location", icon: MapPin },
+                      { label: "Excel Generator", icon: FileSpreadsheet },
+                    ].map((tool) => (
+                      <div key={tool.label} className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/5 p-3">
+                        <tool.icon className="h-4 w-4 shrink-0 text-emerald-300" />
+                        <span className="text-xs font-medium text-white/90">{tool.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-4 flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2.5 text-[11px] text-white/70">
+                    <LockKeyhole className="h-4 w-4 text-emerald-300" />
+                    Verified identity · Admin approval · Individual permissions
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
+                <div className="mb-5 flex flex-wrap items-center gap-2">
+                  <Badge className="bg-accent/10 text-accent hover:bg-accent/10">Featured case study</Badge>
+                  <Badge variant="outline">Web platform</Badge>
+                </div>
+                <h3 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                  DIC Dadu Digital Operations Portal
+                </h3>
+                <p className="mt-4 leading-relaxed text-muted-foreground">
+                  A centralized portal that keeps public CDR conversion available while restricting investigative tools to verified, administrator-approved users with individual feature permissions.
+                </p>
+
+                <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                  {[
+                    "Public CDR conversion",
+                    "Number lookup",
+                    "Location processing",
+                    "Excel report generation",
+                  ].map((capability) => (
+                    <div key={capability} className="flex items-center gap-2 text-sm text-foreground">
+                      <CheckCircle className="h-4 w-4 shrink-0 text-accent" />
+                      {capability}
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-7 flex flex-wrap gap-2">
+                  {["Next.js", "React", "Firebase", "Cloud Firestore", "PDF.js", "Excel"].map((technology) => (
+                    <Badge key={technology} variant="secondary" className="font-medium">
+                      {technology}
+                    </Badge>
+                  ))}
+                </div>
+
+                <Button
+                  className="mt-8 w-fit"
+                  onClick={() => scrollToSection("contact")}
+                >
+                  Discuss a similar platform <ArrowUpRight className="ml-2 h-4 w-4" />
+                </Button>
+              </div>
+            </div>
+          </Card>
         </div>
       </section>
 

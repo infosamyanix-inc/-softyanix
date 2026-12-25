@@ -5,8 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 
-import favicon from "../assets/favicon.png";
-
 const Footer = () => {
   const [email, setEmail] = useState("");
   const [isSubscribing, setIsSubscribing] = useState(false);
@@ -39,7 +37,7 @@ const Footer = () => {
         <div className="grid gap-12 lg:grid-cols-[1.2fr_0.9fr_0.9fr_1fr]">
           <div className="space-y-5">
             <div className="flex items-center gap-3">
-              <img src={favicon} alt="Softyanix" className="h-10 w-10 object-contain" />
+              <img src="/logo.svg" alt="Softyanix" className="h-10 w-10 object-contain" />
               <div>
                 <p className="text-lg font-semibold text-foreground">Softyanix</p>
                 <p className="text-sm text-muted-foreground">Digital product studio</p>
@@ -66,6 +64,7 @@ const Footer = () => {
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li><button type="button" onClick={() => handleSectionClick("home")} className="transition-colors hover:text-foreground">Home</button></li>
               <li><button type="button" onClick={() => handleSectionClick("services")} className="transition-colors hover:text-foreground">Services</button></li>
+              <li><button type="button" onClick={() => handleSectionClick("projects")} className="transition-colors hover:text-foreground">Projects</button></li>
               <li><button type="button" onClick={() => handleSectionClick("about")} className="transition-colors hover:text-foreground">About</button></li>
               <li><button type="button" onClick={() => handleSectionClick("contact")} className="transition-colors hover:text-foreground">Contact</button></li>
             </ul>
